@@ -11,7 +11,7 @@ LUCI_DEPENDS:=+luci-base +apmond
 LUCI_EXTRA_DEPENDS:=apmond (>=2.0.0)
 
 PKG_VERSION:=2.0.2_beta
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 PKG_LICENSE:=GPL-2.0-only
 PKG_MAINTAINER:=Rob White <rob@blue-wave.net>
 

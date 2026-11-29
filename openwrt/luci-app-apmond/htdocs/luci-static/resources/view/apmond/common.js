@@ -14,8 +14,7 @@
  * "apmond read_log" on the Log page.
  */
 
-/* luci-app-apmond version, as apmond: the only place to change at a version bump */
-var last_version = '2.0.1';
+/* luci-app-apmond version; keep in sync with PKG_VERSION in the Makefile */
 var version = '2.0.2beta';
 
 var callStatus = rpc.declare({
@@ -55,7 +54,6 @@ var callForgetClient = rpc.declare({
 
 return baseclass.extend({
 	version: version,
-	last_version: last_version,
 
 	/* resolves to the status object, or null when apmond is not running or not reachable */
 	getStatus: function() {

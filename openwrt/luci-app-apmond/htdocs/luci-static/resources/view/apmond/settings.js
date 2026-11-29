@@ -3,6 +3,7 @@
 'require form';
 'require uci';
 'require dom';
+'require tools.widgets as widgets';
 'require view.apmond.common as common';
 
 /*
@@ -127,19 +128,22 @@ return view.extend({
 		o.datatype = 'host';
 		o.rmempty = true;
 
-		o = s.taboption('advanced', form.Value, 'interface', _('Interface'),
+		o = s.taboption('advanced', widgets.NetworkSelect, 'interface', _('Interface'),
 			_('The network interface whose device carries the ULA addresses and the collector listener, for example lan (br-lan.10 with VLANs). Default lan.'));
-		o.placeholder = 'lan';
 		o.rmempty = true;
+		o.nocreate = false;
 
-		o = s.taboption('advanced', form.Value, 'netdev', _('Network device'),
+		o = s.taboption('advanced', widgets.DeviceSelect, 'netdev', _('Network device'),
 			_('Overrides Interface: the network device to use directly. Normally empty.'));
 		o.rmempty = true;
+		o.nocreate = false;
+		o.noaliases = true;
 
-		o = s.taboption('advanced', form.Value, 'device', _('Device'),
+		o = s.taboption('advanced', widgets.DeviceSelect, 'device', _('Device'),
 			_('Its MAC address identifies this node, and its bridge forwarding table gives the wired clients. Default br-lan.'));
-		o.placeholder = 'br-lan';
 		o.rmempty = true;
+		o.nocreate = false;
+		o.noaliases = true;
 
 		this.intValue(s, 'advanced', 'key_epoch', _('Key epoch'),
 			_('Change it on every node together with a new passphrase. Default 0.'), '0', 0, 2147483647);

@@ -261,6 +261,11 @@ function ok(msg) {
 	assert.ok(st.statusWarnings(v).includes('No report has been sent yet.'));
 	assert.ok(!st.statusWarnings(v).some((w) => w.includes('not accepted')));
 	ok('status: last_status 0 on a sender is no report sent yet');
+	v = Object.assign({}, statusC, { last_status: 0 });
+	assert.strictEqual(st.isWarning(v, 'last_status'), false);
+	v = Object.assign({}, statusS, { last_status: 401 });
+	assert.strictEqual(st.isWarning(v, 'last_status'), true);
+	ok('status: last_status 0 on the collector is not highlighted');
 	assert.ok(text(st.renderStatus(null)).includes('Could not read'));
 	ok('status: no daemon');
 	t = text(st.render(statusS));
