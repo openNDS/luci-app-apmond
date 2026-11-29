@@ -3,6 +3,7 @@
 'require form';
 'require uci';
 'require dom';
+'require tools.widgets as widgets';
 'require view.apmond.common as common';
 
 /*
@@ -45,6 +46,66 @@ return view.extend({
 				return;
 			}
 			return form.ListValue.prototype.write.apply(this, [ section_id, value ]);
+		};
+		return o;
+	},
+
+	/*
+	 * NetworkSelect and DeviceSelect hardcode the empty choice as "unspecified".
+	 * After they render, replace that label with the built-in default, in both
+	 * of the markup forms LuCI uses:
+	 *
+	 * NetworkSelect passes sort:true, so the empty choice is li[data-value=""].
+	 * DeviceSelect passes sort as a list of device names only, so that empty
+	 * choice is dropped; Dropdown.bind() then inserts li[placeholder] with
+	 * select_placeholder ("unspecified"). That same li is the closed display
+	 * and the open-list entry.
+	 *
+	 * Also update the bound dropdown's select_placeholder, used later for
+	 * the .more span if the selection is cleared.
+	 */
+	emptyChoice: function(o, label) {
+		var render = o.renderWidget;
+
+		o.renderWidget = function(section_id, option_index, cfgvalue) {
+			var node = render.apply(this, [ section_id, option_index, cfgvalue ]);
+
+			function setLabel(el) {
+				if (el) {
+					dom.content(el, E('em', label));
+				}
+			}
+
+			function relabel(n) {
+				var inst;
+				var more;
+
+				if (n == null) {
+					return n;
+				}
+				if (typeof n.then === 'function') {
+					return n.then(relabel);
+				}
+
+				setLabel(n.querySelector('li[data-value=""]'));
+				setLabel(n.querySelector('li[placeholder]'));
+
+				if (typeof dom.findClassInstance === 'function') {
+					inst = dom.findClassInstance(n);
+					if (inst && inst.options) {
+						inst.options.select_placeholder = E('em', label);
+					}
+				}
+
+				more = n.querySelector('span.more');
+				if (more && n.hasAttribute && n.hasAttribute('empty')) {
+					dom.content(more, E('em', label));
+				}
+
+				return n;
+			}
+
+			return relabel(node);
 		};
 		return o;
 	},
@@ -127,19 +188,21 @@ return view.extend({
 		o.datatype = 'host';
 		o.rmempty = true;
 
-		o = s.taboption('advanced', form.Value, 'interface', _('Interface'),
-			_('The network interface whose device carries the ULA addresses and the collector listener, for example lan (br-lan.10 with VLANs). Default lan.'));
-		o.placeholder = 'lan';
+		o = s.taboption('advanced', widgets.NetworkSelect, 'interface', _('Network interface'),
+			_('The interface, as listed under Network → Interfaces, whose device carries the ULA addresses, the collector listener and the uplink test. Leave on default (lan) unless apmond should run on another interface.'));
 		o.rmempty = true;
+		o.nocreate = false;
+		this.emptyChoice(o, _('default (lan)'));
 
-		o = s.taboption('advanced', form.Value, 'netdev', _('Network device'),
-			_('Overrides Interface: the network device to use directly. Normally empty.'));
-		o.rmempty = true;
+		/* option netdev is not offered here: it remains a uci override for apmond,
+		 * and an existing value must be left as it is */
 
-		o = s.taboption('advanced', form.Value, 'device', _('Device'),
-			_('Its MAC address identifies this node, and its bridge forwarding table gives the wired clients. Default br-lan.'));
-		o.placeholder = 'br-lan';
+		o = s.taboption('advanced', widgets.DeviceSelect, 'device', _('Wired client bridge'),
+			_('The bridge apmond reads to list the clients plugged in by cable. Leave on default (br-lan) unless your LAN bridge has another name.'));
 		o.rmempty = true;
+		o.nocreate = false;
+		o.noaliases = true;
+		this.emptyChoice(o, _('default (br-lan)'));
 
 		this.intValue(s, 'advanced', 'key_epoch', _('Key epoch'),
 			_('Change it on every node together with a new passphrase. Default 0.'), '0', 0, 2147483647);

@@ -102,7 +102,7 @@ return view.extend({
 			return st.default_passphrase === true;
 		}
 		if (key == 'last_status') {
-			return st.last_status != null && st.last_status != 200;
+			return st.last_status != null && st.last_status != 200 && !(st.role == 'collector' && st.last_status === 0);
 		}
 		if (key == 'clock_synced') {
 			return st.clock_synced === false;
