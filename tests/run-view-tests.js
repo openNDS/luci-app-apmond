@@ -396,6 +396,30 @@ function ok(msg) {
 	ok('log: text, missing and empty');
 
 	// Settings: field labels, help text and empty-choice defaults
+	function query(root, sel) {
+		const out = [];
+
+		function walk(n) {
+			if (!n || typeof n !== 'object') {
+				return;
+			}
+			const attrs = n.attrs || {};
+			if (sel === 'li[data-value=""]' && n.tag === 'li' && attrs['data-value'] === '') {
+				out.push(n);
+			}
+			if (sel === 'li[placeholder]' && n.tag === 'li' && Object.prototype.hasOwnProperty.call(attrs, 'placeholder')) {
+				out.push(n);
+			}
+			if (sel === 'span.more' && n.tag === 'span' && attrs.class === 'more') {
+				out.push(n);
+			}
+			(n.children || []).forEach(walk);
+		}
+
+		walk(root);
+		return out[0] || null;
+	}
+
 	const settingsOpts = {};
 	const formStub = {
 		Map: function() {
@@ -422,14 +446,29 @@ function ok(msg) {
 				descr: descr,
 				value: function() {},
 				renderWidget: function() {
-					const li = E('li', { 'data-value': '' }, [ E('em', {}, 'unspecified') ]);
-					const node = E('div', { 'class': 'cbi-dropdown' }, [
-						E('ul', {}, [ li, E('li', { 'data-value': 'lan' }, [ 'lan' ]) ])
-					]);
+					let empty;
+					let items;
+					const node = E('div', { 'class': 'cbi-dropdown' }, []);
 
+					/* NetworkSelect: empty choice is li[data-value=""] */
+					/* DeviceSelect: sort list omits "", so bind() inserts li[placeholder] */
+					if (typ === 'DeviceSelect') {
+						empty = E('li', { placeholder: '', selected: '', display: 0 }, [ E('em', {}, 'unspecified') ]);
+						items = [ empty, E('li', { 'data-value': 'br-lan' }, [ 'br-lan' ]) ];
+					}
+					else {
+						empty = E('li', { 'data-value': '', selected: '', display: 0 }, [ E('em', {}, 'unspecified') ]);
+						items = [ empty, E('li', { 'data-value': 'lan' }, [ 'lan' ]) ];
+					}
+
+					node.children = [
+						E('ul', {}, items),
+						E('span', { 'class': 'more' }, '···')
+					];
 					node.querySelector = function(sel) {
-						return sel === 'li[data-value=""]' ? li : null;
+						return query(node, sel);
 					};
+					node._inst = { options: { select_placeholder: E('em', {}, 'unspecified') } };
 					return node;
 				}
 			};
@@ -441,6 +480,9 @@ function ok(msg) {
 	const settingsDom = {
 		content: function(node, children) {
 			node.children = Array.isArray(children) ? children : [ children ];
+		},
+		findClassInstance: function(node) {
+			return node._inst || null;
 		}
 	};
 	const settings = loadFile('settings', Object.assign(baseEnv(), {
@@ -454,35 +496,30 @@ function ok(msg) {
 	await settings.render();
 	assert.strictEqual(settingsOpts.interface.title, 'Network interface');
 	assert.strictEqual(settingsOpts.interface.descr,
-		'The network interface whose device carries the ULA addresses, the collector listener and the uplink test. Leave empty for lan; a sender then also follows its uplink if needed. If the interface is not found, the node bridge device is used.');
-	assert.strictEqual(settingsOpts.netdev.title, 'Network device override');
-	assert.strictEqual(settingsOpts.netdev.descr,
-		'Use this device directly instead of the one from Network interface. Leave empty unless you need to override it.');
-	assert.strictEqual(settingsOpts.device.title, 'Node bridge device');
+		'The interface, as listed under Network → Interfaces, whose device carries the ULA addresses, the collector listener and the uplink test. Leave on default (lan) unless apmond should run on another interface.');
+	assert.strictEqual(settingsOpts.netdev, undefined);
+	assert.strictEqual(settingsOpts.device.title, 'Wired client bridge');
 	assert.strictEqual(settingsOpts.device.descr,
-		'The bridge whose forwarding table lists the wired clients. A VLAN suffix such as .10 is stripped. Also used if Network interface is not found. Default br-lan.');
+		'The bridge apmond reads to list the clients plugged in by cable. Leave on default (br-lan) unless your LAN bridge has another name.');
 	assert.strictEqual(settingsOpts.interface.rmempty, true);
 	assert.strictEqual(settingsOpts.interface.nocreate, false);
-	assert.strictEqual(settingsOpts.netdev.rmempty, true);
-	assert.strictEqual(settingsOpts.netdev.nocreate, false);
-	assert.strictEqual(settingsOpts.netdev.noaliases, true);
 	assert.strictEqual(settingsOpts.device.rmempty, true);
 	assert.strictEqual(settingsOpts.device.nocreate, false);
 	assert.strictEqual(settingsOpts.device.noaliases, true);
-	ok('settings: Network interface, Network device override and Node bridge device labels and help');
+	ok('settings: Network interface and Wired client bridge labels and help; no netdev field');
 
-	const emptyLabel = {
-		interface: 'default (lan)',
-		netdev: 'default (from Network interface)',
-		device: 'default (br-lan)'
-	};
-	Object.keys(emptyLabel).forEach(function(name) {
-		const node = settingsOpts[name].renderWidget('setup', 0, null);
+	let node = settingsOpts.interface.renderWidget('setup', 0, null);
+	assert.strictEqual(text(node.querySelector('li[data-value=""]')), 'default (lan)');
+	assert.strictEqual(text(node._inst.options.select_placeholder), 'default (lan)');
+	ok('settings: Network interface empty choice (li[data-value=""]) shows default (lan)');
 
-		assert.strictEqual(text(node.querySelector('li[data-value=""]')), emptyLabel[name]);
-	});
-	ok('settings: empty choice shows the default, not unspecified');
+	node = settingsOpts.device.renderWidget('setup', 0, null);
+	assert.strictEqual(node.querySelector('li[data-value=""]'), null);
+	assert.strictEqual(text(node.querySelector('li[placeholder]')), 'default (br-lan)');
+	assert.strictEqual(text(node._inst.options.select_placeholder), 'default (br-lan)');
+	ok('settings: Wired client bridge empty choice (DeviceSelect li[placeholder]) shows default (br-lan)');
 
+	// ACL: only read_log is run
 	// ACL: only read_log is run
 	const acl = JSON.parse(fs.readFileSync(path.join(ROOT, 'root/usr/share/rpcd/acl.d/luci-app-apmond.json'), 'utf8'))['luci-app-apmond'];
 	assert.deepStrictEqual(Object.keys(acl.read.file), [ '/usr/sbin/apmond read_log' ]);

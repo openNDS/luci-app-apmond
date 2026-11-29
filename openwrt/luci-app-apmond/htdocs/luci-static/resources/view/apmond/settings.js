@@ -52,7 +52,17 @@ return view.extend({
 
 	/*
 	 * NetworkSelect and DeviceSelect hardcode the empty choice as "unspecified".
-	 * After they render, replace that label with the built-in default.
+	 * After they render, replace that label with the built-in default, in both
+	 * of the markup forms LuCI uses:
+	 *
+	 * NetworkSelect passes sort:true, so the empty choice is li[data-value=""].
+	 * DeviceSelect passes sort as a list of device names only, so that empty
+	 * choice is dropped; Dropdown.bind() then inserts li[placeholder] with
+	 * select_placeholder ("unspecified"). That same li is the closed display
+	 * and the open-list entry.
+	 *
+	 * Also update the bound dropdown's select_placeholder, used later for
+	 * the .more span if the selection is cleared.
 	 */
 	emptyChoice: function(o, label) {
 		var render = o.renderWidget;
@@ -60,8 +70,15 @@ return view.extend({
 		o.renderWidget = function(section_id, option_index, cfgvalue) {
 			var node = render.apply(this, [ section_id, option_index, cfgvalue ]);
 
+			function setLabel(el) {
+				if (el) {
+					dom.content(el, E('em', label));
+				}
+			}
+
 			function relabel(n) {
-				var empty;
+				var inst;
+				var more;
 
 				if (n == null) {
 					return n;
@@ -69,10 +86,22 @@ return view.extend({
 				if (typeof n.then === 'function') {
 					return n.then(relabel);
 				}
-				empty = n.querySelector('li[data-value=""]');
-				if (empty) {
-					dom.content(empty, E('em', label));
+
+				setLabel(n.querySelector('li[data-value=""]'));
+				setLabel(n.querySelector('li[placeholder]'));
+
+				if (typeof dom.findClassInstance === 'function') {
+					inst = dom.findClassInstance(n);
+					if (inst && inst.options) {
+						inst.options.select_placeholder = E('em', label);
+					}
 				}
+
+				more = n.querySelector('span.more');
+				if (more && n.hasAttribute && n.hasAttribute('empty')) {
+					dom.content(more, E('em', label));
+				}
+
 				return n;
 			}
 
@@ -160,20 +189,16 @@ return view.extend({
 		o.rmempty = true;
 
 		o = s.taboption('advanced', widgets.NetworkSelect, 'interface', _('Network interface'),
-			_('The network interface whose device carries the ULA addresses, the collector listener and the uplink test. Leave empty for lan; a sender then also follows its uplink if needed. If the interface is not found, the node bridge device is used.'));
+			_('The interface, as listed under Network → Interfaces, whose device carries the ULA addresses, the collector listener and the uplink test. Leave on default (lan) unless apmond should run on another interface.'));
 		o.rmempty = true;
 		o.nocreate = false;
 		this.emptyChoice(o, _('default (lan)'));
 
-		o = s.taboption('advanced', widgets.DeviceSelect, 'netdev', _('Network device override'),
-			_('Use this device directly instead of the one from Network interface. Leave empty unless you need to override it.'));
-		o.rmempty = true;
-		o.nocreate = false;
-		o.noaliases = true;
-		this.emptyChoice(o, _('default (from Network interface)'));
+		/* option netdev is not offered here: it remains a uci override for apmond,
+		 * and an existing value must be left as it is */
 
-		o = s.taboption('advanced', widgets.DeviceSelect, 'device', _('Node bridge device'),
-			_('The bridge whose forwarding table lists the wired clients. A VLAN suffix such as .10 is stripped. Also used if Network interface is not found. Default br-lan.'));
+		o = s.taboption('advanced', widgets.DeviceSelect, 'device', _('Wired client bridge'),
+			_('The bridge apmond reads to list the clients plugged in by cable. Leave on default (br-lan) unless your LAN bridge has another name.'));
 		o.rmempty = true;
 		o.nocreate = false;
 		o.noaliases = true;

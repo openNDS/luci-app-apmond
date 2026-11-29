@@ -8,8 +8,9 @@ luci-app-apmond (2.0.2beta)
   * Change - README: development workflow (beta branch, PR to master, feed copy) and the new layout [bluewavenet]
   * Remove - last_version in common.js; nothing read it, and the version comment now points at PKG_VERSION in the Makefile [bluewavenet]
   * Fix - Status: last_status 0 on the collector is not highlighted as a warning, same as the warnings list [bluewavenet]
-  * Change - Settings: Interface uses the network picker, Network device and Device use the device picker [bluewavenet]
-  * Change - Settings: those three fields are now Network interface, Network device override and Node bridge device, with help text for each, and the empty choice shows the default instead of "unspecified" [bluewavenet]
+  * Change - Settings: Interface uses the network picker, and Device (now Wired client bridge) uses the device picker [bluewavenet]
+  * Change - Settings: Network interface and Wired client bridge have descriptive names and help text; the empty choice shows the default instead of "unspecified", including on the device picker [bluewavenet]
+  * Remove - Settings: the netdev field; apmond still honours a netdev option already in the config, and LuCI does not change it [bluewavenet]
   * Change - PKG_RELEASE 2 [bluewavenet]
 
  -- Rob White <rob@blue-wave.net>  unreleased
