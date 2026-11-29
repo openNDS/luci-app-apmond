@@ -9,6 +9,7 @@ luci-app-apmond (2.0.2beta)
   * Remove - last_version in common.js; nothing read it, and the version comment now points at PKG_VERSION in the Makefile [bluewavenet]
   * Fix - Status: last_status 0 on the collector is not highlighted as a warning, same as the warnings list [bluewavenet]
   * Change - Settings: Interface uses the network picker, Network device and Device use the device picker [bluewavenet]
+  * Change - Settings: those three fields are now Network interface, Network device override and Node bridge device, with help text for each, and the empty choice shows the default instead of "unspecified" [bluewavenet]
   * Change - PKG_RELEASE 2 [bluewavenet]
 
  -- Rob White <rob@blue-wave.net>  unreleased

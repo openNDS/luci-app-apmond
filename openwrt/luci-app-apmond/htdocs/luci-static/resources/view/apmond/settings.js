@@ -50,6 +50,37 @@ return view.extend({
 		return o;
 	},
 
+	/*
+	 * NetworkSelect and DeviceSelect hardcode the empty choice as "unspecified".
+	 * After they render, replace that label with the built-in default.
+	 */
+	emptyChoice: function(o, label) {
+		var render = o.renderWidget;
+
+		o.renderWidget = function(section_id, option_index, cfgvalue) {
+			var node = render.apply(this, [ section_id, option_index, cfgvalue ]);
+
+			function relabel(n) {
+				var empty;
+
+				if (n == null) {
+					return n;
+				}
+				if (typeof n.then === 'function') {
+					return n.then(relabel);
+				}
+				empty = n.querySelector('li[data-value=""]');
+				if (empty) {
+					dom.content(empty, E('em', label));
+				}
+				return n;
+			}
+
+			return relabel(node);
+		};
+		return o;
+	},
+
 	/* a Value for a whole number between min and max, with the default as placeholder */
 	intValue: function(s, tab, name, title, descr, dflt, min, max) {
 		var o = s.taboption(tab, form.Value, name, title, descr);
@@ -128,22 +159,25 @@ return view.extend({
 		o.datatype = 'host';
 		o.rmempty = true;
 
-		o = s.taboption('advanced', widgets.NetworkSelect, 'interface', _('Interface'),
-			_('The network interface whose device carries the ULA addresses and the collector listener, for example lan (br-lan.10 with VLANs). Default lan.'));
+		o = s.taboption('advanced', widgets.NetworkSelect, 'interface', _('Network interface'),
+			_('The network interface whose device carries the ULA addresses, the collector listener and the uplink test. Leave empty for lan; a sender then also follows its uplink if needed. If the interface is not found, the node bridge device is used.'));
 		o.rmempty = true;
 		o.nocreate = false;
+		this.emptyChoice(o, _('default (lan)'));
 
-		o = s.taboption('advanced', widgets.DeviceSelect, 'netdev', _('Network device'),
-			_('Overrides Interface: the network device to use directly. Normally empty.'));
+		o = s.taboption('advanced', widgets.DeviceSelect, 'netdev', _('Network device override'),
+			_('Use this device directly instead of the one from Network interface. Leave empty unless you need to override it.'));
 		o.rmempty = true;
 		o.nocreate = false;
 		o.noaliases = true;
+		this.emptyChoice(o, _('default (from Network interface)'));
 
-		o = s.taboption('advanced', widgets.DeviceSelect, 'device', _('Device'),
-			_('Its MAC address identifies this node, and its bridge forwarding table gives the wired clients. Default br-lan.'));
+		o = s.taboption('advanced', widgets.DeviceSelect, 'device', _('Node bridge device'),
+			_('The bridge whose forwarding table lists the wired clients. A VLAN suffix such as .10 is stripped. Also used if Network interface is not found. Default br-lan.'));
 		o.rmempty = true;
 		o.nocreate = false;
 		o.noaliases = true;
+		this.emptyChoice(o, _('default (br-lan)'));
 
 		this.intValue(s, 'advanced', 'key_epoch', _('Key epoch'),
 			_('Change it on every node together with a new passphrase. Default 0.'), '0', 0, 2147483647);

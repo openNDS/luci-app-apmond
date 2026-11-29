@@ -1,19 +1,19 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:194
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:192
 msgid "%sd ago"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:192
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:190
 msgid "%sh ago"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:189
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:187
 msgid "%sm ago"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:186
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:184
 msgid "%ss ago"
 msgstr ""
 
@@ -21,29 +21,29 @@ msgstr ""
 msgid "(restart needed)"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:114
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:146
 msgid "0 - errors"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:115
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:147
 msgid "1 - notices"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:116
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:148
 msgid "2 - info"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:117
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:149
 msgid "3 - debug"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:166
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:204
 msgid ""
 "A backed-off collector takes over the collector address after it has not "
 "answered this many checks. Default 3."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:532
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:530
 msgid "ACK signal"
 msgstr ""
 
@@ -58,11 +58,11 @@ msgid ""
 "and stale clients are greyed out."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:89
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:121
 msgid "Advanced Settings"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:81
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:113
 #: applications/luci-app-apmond/root/usr/share/luci/menu.d/luci-app-apmond.json:43
 msgid "ApmonD"
 msgstr ""
@@ -83,14 +83,14 @@ msgstr ""
 msgid "ApmonD Status"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:82
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:114
 msgid ""
 "ApmonD monitors the access points of your network. Every node, the access "
 "points and the router, runs the same daemon and should have identical "
 "settings. Save & Apply restarts apmond on this node."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:108
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:140
 msgid "Auto detect"
 msgstr ""
 
@@ -102,11 +102,11 @@ msgstr ""
 msgid "Build commit %s"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:145
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:183
 msgid "Change it on every node together with a new passphrase. Default 0."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:342
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:340
 msgid "Client MAC"
 msgstr ""
 
@@ -125,7 +125,7 @@ msgstr ""
 msgid "Collector"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:125
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:157
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:36
 msgid "Collector address"
 msgstr ""
@@ -138,40 +138,40 @@ msgstr ""
 msgid "Collector in use"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:153
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:191
 msgid "Collector re-check"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:148
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:186
 msgid ""
 "Collector: also accept the previous key epoch for this many seconds after "
 "start, while the nodes change over. Default 0."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:154
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:192
 msgid ""
 "Collector: re-run duplicate address detection on the collector address every "
 "this many report cycles, and give way if another node holds it. 0 turns it "
 "off. Default 10."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:157
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:195
 msgid ""
 "Collector: reports whose time differs from the collector by more than this "
 "many seconds are rejected. Default 120."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:151
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:189
 msgid ""
 "Collector: seconds a client that has gone from its node's report is kept, "
 "greyed out, before it is removed. Default 600."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:160
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:198
 msgid "Collector: the largest accepted report, in bytes. Default 262144."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:392
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:390
 msgid "Connected"
 msgstr ""
 
@@ -207,7 +207,7 @@ msgstr ""
 msgid "Daemon"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:113
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:145
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:29
 msgid "Debug level"
 msgstr ""
@@ -217,11 +217,10 @@ msgid "Default passphrase in use"
 msgstr ""
 
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/accesspoints.js:243
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:139
 msgid "Device"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:93
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:125
 msgid "Enabled"
 msgstr ""
 
@@ -244,11 +243,11 @@ msgstr ""
 msgid "Follow"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:109
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:141
 msgid "Force collector"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:110
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:142
 msgid "Force sender"
 msgstr ""
 
@@ -261,11 +260,11 @@ msgstr ""
 msgid "Free RAM"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:88
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:120
 msgid "General Settings"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:640
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:638
 msgid "Go to collector"
 msgstr ""
 
@@ -282,7 +281,7 @@ msgstr ""
 msgid "IPv4 address"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:99
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:131
 msgid ""
 "Identical on every node. The encryption keys and the IPv6 ULA prefix are "
 "both derived from it. While it is empty a built-in default is used, which "
@@ -294,17 +293,10 @@ msgid "Installed binary sha256"
 msgstr ""
 
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/accesspoints.js:179
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:130
 msgid "Interface"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:140
-msgid ""
-"Its MAC address identifies this node, and its bridge forwarding table gives "
-"the wired clients. Default br-lan."
-msgstr ""
-
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:144
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:182
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:40
 msgid "Key epoch"
 msgstr ""
@@ -317,15 +309,15 @@ msgstr ""
 msgid "Last report: %s. Reports: %s, lost: %s"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:400
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:398
 msgid "Last seen"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:380
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:378
 msgid "Link"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:451
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:449
 msgid "Link %s Mbit/s"
 msgstr ""
 
@@ -333,7 +325,7 @@ msgstr ""
 msgid "Log"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:171
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:209
 msgid "Log mountpoint"
 msgstr ""
 
@@ -346,32 +338,36 @@ msgstr ""
 msgid "MAC address"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:168
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:206
 msgid "Maximum claim delay"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:156
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:194
 msgid "Maximum clock difference"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:177
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:215
 msgid "Maximum log entries"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:159
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:197
 msgid "Maximum message size"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:245
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:243
 msgid "Mbit/s"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:67
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:99
 msgid "Must be an absolute path"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:135
-msgid "Network device"
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:168
+msgid "Network device override"
+msgstr ""
+
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:162
+msgid "Network interface"
 msgstr ""
 
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/accesspoints.js:170
@@ -391,7 +387,7 @@ msgstr ""
 msgid "No report has been sent yet."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:347
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:345
 msgid "Node"
 msgstr ""
 
@@ -403,11 +399,15 @@ msgstr ""
 msgid "Node address"
 msgstr ""
 
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:175
+msgid "Node bridge device"
+msgstr ""
+
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:51
 msgid "Nodes"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:625
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:623
 msgid "Not the collector."
 msgstr ""
 
@@ -415,25 +415,20 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:136
-msgid ""
-"Overrides Interface: the network device to use directly. Normally empty."
-msgstr ""
-
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:22
 msgid "Package version"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:98
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:130
 msgid "Passphrase"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:122
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:154
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:39
 msgid "Port"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:147
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:185
 msgid "Previous key epoch grace"
 msgstr ""
 
@@ -441,7 +436,7 @@ msgstr ""
 msgid "Protocol"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:386
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:384
 msgid "RX / TX bytes"
 msgstr ""
 
@@ -453,7 +448,7 @@ msgstr ""
 msgid "Radios"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:169
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:207
 msgid ""
 "Random delay of 0 to this many seconds before the collector address is first "
 "claimed. Default 10."
@@ -483,7 +478,7 @@ msgid ""
 "back."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:103
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:135
 msgid "Report interval"
 msgstr ""
 
@@ -503,7 +498,7 @@ msgstr ""
 msgid "Restart needed"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:106
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:138
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:32
 msgid "Role"
 msgstr ""
@@ -516,11 +511,11 @@ msgstr ""
 msgid "Role reason"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:165
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:203
 msgid "Router takeover misses"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:94
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:126
 msgid "Run the ApmonD daemon on this node."
 msgstr ""
 
@@ -532,25 +527,25 @@ msgstr ""
 msgid "SSID"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:352
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:350
 msgid "SSID@interface or port@bridge"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:163
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:201
 msgid "Seconds before the first report. Default 10."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:104
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:136
 msgid "Seconds between reports, 10 to 3600. Default 30."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:126
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:158
 msgid ""
 "Senders only: the collector address to report to. Empty uses the collector "
 "ULA, ending ::1, found automatically."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:84
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:116
 #: applications/luci-app-apmond/root/usr/share/luci/menu.d/luci-app-apmond.json:3
 msgid "Settings"
 msgstr ""
@@ -560,16 +555,16 @@ msgstr ""
 msgid "Show clients"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:369
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:530
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:367
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:528
 msgid "Signal"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:150
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:188
 msgid "Stale client timeout"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:162
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:200
 msgid "Startup delay"
 msgstr ""
 
@@ -585,11 +580,11 @@ msgstr ""
 msgid "Stop following"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:123
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:155
 msgid "TCP port of the collector; the same on every node. Default 2468."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:375
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:373
 msgid "TX / RX bitrate or link"
 msgstr ""
 
@@ -603,7 +598,14 @@ msgstr ""
 msgid "The apmond binary was replaced; restart apmond on this node."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:72
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:176
+msgid ""
+"The bridge whose forwarding table lists the wired clients. A VLAN suffix "
+"such as .10 is stripped. Also used if Network interface is not found. "
+"Default br-lan."
+msgstr ""
+
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:104
 msgid ""
 "The built-in default passphrase is in use. Make ApmonD more secure by adding "
 "your own passphrase, the same on every node."
@@ -620,7 +622,7 @@ msgid ""
 "The clock is not synced with the collector yet, so reports cannot be sent."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:107
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:139
 msgid ""
 "The collector, the node with an upstream wan gateway, receives the reports "
 "of every node."
@@ -632,7 +634,7 @@ msgid ""
 "that every node has the same passphrase, port and key epoch."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:178
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:216
 msgid "The log file is trimmed to the last this many lines. Default 500."
 msgstr ""
 
@@ -640,10 +642,12 @@ msgstr ""
 msgid "The log is empty, or no log file has been written yet."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:131
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:163
 msgid ""
-"The network interface whose device carries the ULA addresses and the "
-"collector listener, for example lan (br-lan.10 with VLANs). Default lan."
+"The network interface whose device carries the ULA addresses, the collector "
+"listener and the uplink test. Leave empty for lan; a sender then also "
+"follows its uplink if needed. If the interface is not found, the node bridge "
+"device is used."
 msgstr ""
 
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/log.js:73
@@ -662,7 +666,7 @@ msgid ""
 "in Settings, the same on every node."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:620
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:618
 msgid "This node is the collector."
 msgstr ""
 
@@ -670,13 +674,13 @@ msgstr ""
 msgid "This node is the collector. No reports have been received yet."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:632
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:630
 msgid ""
 "This node reports to the collector at %s, which has the data of every access "
 "point."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:628
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:626
 msgid ""
 "This node reports to the collector, which has the data of every access point."
 msgstr ""
@@ -685,13 +689,19 @@ msgstr ""
 msgid "Uptime"
 msgstr ""
 
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:169
+msgid ""
+"Use this device directly instead of the one from Network interface. Leave "
+"empty unless you need to override it."
+msgstr ""
+
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/accesspoints.js:191
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:357
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:355
 msgid "VLAN"
 msgstr ""
 
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/accesspoints.js:197
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:363
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:361
 msgid "VXLAN"
 msgstr ""
 
@@ -699,13 +709,13 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:172
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:210
 msgid ""
 "Where the log is kept, in the apmond directory of this mountpoint, for "
 "example /mnt/usb. Default /tmp."
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:401
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:399
 msgid "active"
 msgstr ""
 
@@ -713,22 +723,34 @@ msgstr ""
 msgid "apmond"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:665
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:663
 msgid "apmond %s"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:284
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:282
 msgid "ch %s"
 msgstr ""
 
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:528
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:530
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:532
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:541
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:539
 msgid "dBm"
 msgstr ""
 
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:17
 msgid "debug"
+msgstr ""
+
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:180
+msgid "default (br-lan)"
+msgstr ""
+
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:173
+msgid "default (from Network interface)"
+msgstr ""
+
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/settings.js:166
+msgid "default (lan)"
 msgstr ""
 
 #: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/status.js:14
@@ -747,7 +769,7 @@ msgstr ""
 msgid "lost"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:647
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:645
 msgid "luci-app-apmond %s"
 msgstr ""
 
@@ -768,7 +790,7 @@ msgstr ""
 msgid "ok"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:404
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:402
 msgid "stale"
 msgstr ""
 
@@ -776,15 +798,15 @@ msgstr ""
 msgid "this node"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:654
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:652
 msgid "unknown"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:462
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:460
 msgid "vni %s"
 msgstr ""
 
-#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:460
+#: applications/luci-app-apmond/htdocs/luci-static/resources/view/apmond/common.js:458
 msgid "vni %s (%s)"
 msgstr ""
 
